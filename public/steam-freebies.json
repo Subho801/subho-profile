@@ -13,7 +13,7 @@
       "currency": "USD",
       "expiry": "2026-12-25T19:00:00+01:00",
       "timestamp": "2026-12-03T19:17:47+01:00",
-      "foundAt": "2026-12-17T22:38:11.684677+00:00"
+      "foundAt": "2026-12-18T01:53:55.712431+00:00"
     },
     {
       "id": "018d937f-0850-70ce-917e-0f94ee884db4",
@@ -28,7 +28,7 @@
       "currency": "USD",
       "expiry": "2027-01-04T19:00:00+01:00",
       "timestamp": "2026-12-17T21:04:12+01:00",
-      "foundAt": "2026-12-17T22:38:11.684700+00:00"
+      "foundAt": "2026-12-18T01:53:55.712457+00:00"
     },
     {
       "id": "01a03a06-d2a0-7318-95e0-01f13abef9b8",
@@ -36,15 +36,15 @@
       "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
       "url": "https://itad.link/01a285b0-d5b7-7082-bb9c-93b67141a2ea/?app=oa1g8c",
       "itadUrl": "https://isthereanydeal.com/game/train-sim-world-7-metrolink-holiday-train-pack/",
-      "image": "",
+      "image": "https://assets.isthereanydeal.com/01a03a06-d2a0-7318-95e0-01f13abef9b8/banner600.jpg?t=1797549067",
       "discount": 100,
       "price": "Free",
       "regularPrice": 5.99,
       "currency": "USD",
       "expiry": "2027-01-04T19:00:00+01:00",
       "timestamp": "2026-12-17T21:34:03+01:00",
-      "foundAt": "2026-12-17T22:38:11.684706+00:00"
+      "foundAt": "2026-12-18T01:53:55.712463+00:00"
     }
   ],
-  "updatedAt": "2026-12-17T22:38:11.685418+00:00"
+  "updatedAt": "2026-12-18T01:53:55.713213+00:00"
 }
