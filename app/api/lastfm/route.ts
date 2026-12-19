@@ -150,7 +150,7 @@ export async function GET() {
 
         username,
         realname: "",
-        avatar: "",
+        avatar: "/lastfm.gif",
         playcount: String(
           countResult?.payload?.count ?? 0
         ),
