@@ -1,69 +1,117 @@
+
 import { NextResponse } from "next/server";
 import { Vibrant } from "node-vibrant/node";
 
 const username = "Subho_X";
+const API = "https://api.listenbrainz.org/1";
 
-function getImage(images: any[] = []) {
-  const img =
-    images.find((img) => img.size === "extralarge")?.["#text"] ||
-    images.find((img) => img.size === "large")?.["#text"] ||
-    images.at(-1)?.["#text"] ||
-    "";
+export const dynamic = "force-dynamic";
 
-  if (!img) return "";
+async function fetchJson(url: string) {
+  const response = await fetch(url, {
+    cache: "no-store",
+    headers: {
+      Accept: "application/json",
+    },
+    signal: AbortSignal.timeout(10000),
+  });
 
-  // Last.fm placeholder image
-  if (img.includes("2a96cbd8b46e442fc41c2b86b821562f")) {
-    return "";
+  if (!response.ok) {
+    throw new Error(`ListenBrainz HTTP ${response.status}`);
   }
 
-  return img;
+  return response.json();
+}
+
+function getTrack(listen: any) {
+  const metadata = listen?.track_metadata || {};
+  const additional = metadata?.additional_info || {};
+  const mapping = metadata?.mbid_mapping || {};
+
+  return {
+    name: metadata.track_name || "Nothing playing",
+    artist: metadata.artist_name || "Unknown artist",
+    album: metadata.release_name || "",
+    dateUts: listen?.listened_at ?? null,
+
+    // Spotify IDs are optional in ListenBrainz metadata.
+    spotifyId:
+      additional.spotify_id ||
+      additional.spotify_track_id ||
+      "",
+    
+    // MusicBrainz mapping may provide a canonical release.
+    releaseMbid: mapping.release_mbid || "",
+  };
+}
+
+async function getArtwork(name: string, artist: string) {
+  if (!name || name === "Nothing playing") return "";
+
+  try {
+    const query = encodeURIComponent(`${name} ${artist}`);
+
+    const response = await fetch(
+      `https://itunes.apple.com/search?term=${query}&entity=song&limit=1`,
+      {
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+
+    if (!response.ok) return "";
+
+    const data = await response.json();
+
+    return (
+      data?.results?.[0]?.artworkUrl100?.replace(
+        "100x100bb.jpg",
+        "1200x1200bb.jpg"
+      ) || ""
+    );
+  } catch (error) {
+    console.error("Artwork lookup failed:", error);
+    return "";
+  }
 }
 
 export async function GET() {
   try {
-    const apiKey = process.env.LASTFM_API_KEY;
+    const encodedUsername = encodeURIComponent(username);
 
-    const recentUrl = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${username}&api_key=${apiKey}&format=json&limit=1`;
+    const [playingResult, recentResult, countResult] =
+      await Promise.all([
+        fetchJson(
+          `${API}/user/${encodedUsername}/playing-now`
+        ),
+        fetchJson(
+          `${API}/user/${encodedUsername}/listens?count=1`
+        ),
+        fetchJson(
+          `${API}/user/${encodedUsername}/listen-count`
+        ),
+      ]);
 
-    const userUrl = `https://ws.audioscrobbler.com/2.0/?method=user.getinfo&user=${username}&api_key=${apiKey}&format=json`;
+    const playingListen =
+      playingResult?.payload?.listens?.[0] || null;
 
-    const [recentRes, userRes] = await Promise.all([
-      fetch(recentUrl, { cache: "no-store" }),
-      fetch(userUrl, { cache: "no-store" }),
-    ]);
+    const recentListen =
+      recentResult?.payload?.listens?.[0] || null;
 
-    const recentData = await recentRes.json();
-    const userData = await userRes.json();
+    const nowPlaying =
+      playingResult?.payload?.playing_now === true &&
+      !!playingListen;
 
-    const track = recentData?.recenttracks?.track?.[0];
-    const user = userData?.user;
+    const selectedListen = nowPlaying
+      ? playingListen
+      : recentListen;
 
-    let image = getImage(track?.image);
+    const track = getTrack(selectedListen);
 
-    // iTunes fallback if Last.fm has no artwork
-    if (!image && track?.name && track?.artist?.["#text"]) {
-      try {
-        const query = encodeURIComponent(
-          `${track.name} ${track.artist["#text"]}`
-        );
-
-        const itunesRes = await fetch(
-          `https://itunes.apple.com/search?term=${query}&entity=song&limit=1`,
-          { cache: "no-store" }
-        );
-
-        const itunesData = await itunesRes.json();
-
-        image =
-          itunesData?.results?.[0]?.artworkUrl100?.replace(
-            "100x100bb.jpg",
-            "1200x1200bb.jpg"
-          ) || "";
-      } catch (error) {
-        console.error("iTunes fallback failed:", error);
-      }
-    }
+    const image = await getArtwork(
+      track.name,
+      track.artist
+    );
 
     let accentColor = "#9ca3af";
 
@@ -80,47 +128,51 @@ export async function GET() {
       }
     } catch (error) {
       console.error("Color extraction failed:", error);
-      accentColor = "#9ca3af";
     }
 
-    return NextResponse.json({
-      name: track?.name ?? "Nothing playing",
-      artist: track?.artist?.["#text"] ?? "Unknown artist",
-      album: track?.album?.["#text"] ?? "",
-      image,
+    const spotifyUrl = track.spotifyId
+      ? `https://open.spotify.com/track/${track.spotifyId}`
+      : "#";
 
-      accentColor,
-      textColor: "#ffffff",
+    return NextResponse.json(
+      {
+        name: track.name,
+        artist: track.artist,
+        album: track.album,
+        image,
 
-      nowPlaying: track?.["@attr"]?.nowplaying === "true",
-      url: track?.url ?? "#",
-      dateUts: track?.date?.uts ?? null,
+        accentColor,
+        textColor: "#ffffff",
 
-      username: user?.name ?? username,
-      realname: user?.realname ?? "",
-      avatar: getImage(user?.image),
-      playcount: user?.playcount ?? "0",
-    });
+        nowPlaying,
+        url: spotifyUrl,
+        dateUts: track.dateUts,
+
+        username,
+        realname: "",
+        avatar: "",
+        playcount: String(
+          countResult?.payload?.count ?? 0
+        ),
+      },
+      {
+        headers: {
+          "Cache-Control": "no-store, max-age=0",
+        },
+      }
+    );
   } catch (error) {
-    console.error("Last.fm API error:", error);
+    console.error("ListenBrainz API error:", error);
 
-    return NextResponse.json({
-      name: "Nothing playing",
-      artist: "Unknown artist",
-      album: "",
-      image: "",
-
-      accentColor: "#9ca3af",
-      textColor: "#ffffff",
-
-      nowPlaying: false,
-      url: "#",
-      dateUts: null,
-
-      username,
-      realname: "",
-      avatar: "",
-      playcount: "0",
-    });
+    return NextResponse.json(
+      {
+        error: "ListenBrainz API request failed",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Unknown error",
+      },
+      { status: 502 }
+    );
   }
 }
