@@ -13,7 +13,7 @@
       "currency": "USD",
       "expiry": "2026-12-25T19:00:00+01:00",
       "timestamp": "2026-12-03T19:17:47+01:00",
-      "foundAt": "2026-12-22T00:55:00.574101+00:00"
+      "foundAt": "2026-12-22T07:14:36.308971+00:00"
     },
     {
       "id": "018d937f-0850-70ce-917e-0f94ee884db4",
@@ -28,7 +28,7 @@
       "currency": "USD",
       "expiry": "2027-01-04T19:00:00+01:00",
       "timestamp": "2026-12-17T21:04:12+01:00",
-      "foundAt": "2026-12-22T00:55:00.574127+00:00"
+      "foundAt": "2026-12-22T07:14:36.308996+00:00"
     },
     {
       "id": "01a03a06-d2a0-7318-95e0-01f13abef9b8",
@@ -43,7 +43,7 @@
       "currency": "USD",
       "expiry": "2027-01-04T19:00:00+01:00",
       "timestamp": "2026-12-17T21:34:03+01:00",
-      "foundAt": "2026-12-22T00:55:00.574136+00:00"
+      "foundAt": "2026-12-22T07:14:36.309003+00:00"
     },
     {
       "id": "01a29999-d122-71ef-b81b-ddd2d50a4a5d",
@@ -51,15 +51,15 @@
       "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
       "url": "https://itad.link/01a29999-d123-7233-ac0b-f0113ebf7444/?app=oa1g8c",
       "itadUrl": "https://isthereanydeal.com/game/avatar-legends-the-fighting-game-tagah-character-pack/",
-      "image": "",
+      "image": "https://assets.isthereanydeal.com/01a29999-d122-71ef-b81b-ddd2d50a4a5d/banner600.jpg?t=1797910812",
       "discount": 100,
       "price": "Free",
       "regularPrice": 6.99,
       "currency": "USD",
       "expiry": "2026-12-28T18:00:00+01:00",
       "timestamp": "2026-12-21T18:15:24+01:00",
-      "foundAt": "2026-12-22T00:55:00.574143+00:00"
+      "foundAt": "2026-12-22T07:14:36.309009+00:00"
     }
   ],
-  "updatedAt": "2026-12-22T00:55:00.574929+00:00"
+  "updatedAt": "2026-12-22T07:14:36.309859+00:00"
 }
