@@ -51,7 +51,7 @@ export function NowPlaying() {
     }
 
     loadTrack();
-    const interval = setInterval(loadTrack, 30000);
+    const interval = setInterval(loadTrack, 10000);
     return () => clearInterval(interval);
   }, []);
 
