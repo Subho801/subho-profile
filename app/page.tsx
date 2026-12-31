@@ -11,6 +11,7 @@ import { NowPlaying } from "@/components/now-playing";
 import { GamesGrid } from "@/components/games-grid";
 import { WatchingGrid } from "@/components/watching-grid";
 import { DiscordPresence } from "@/components/discord-presence";
+import { HomeMusic } from "@/components/home-music";
 import { AnimatedHeader } from "@/components/animated-header";
 
 const climate = Climate_Crisis({
@@ -22,6 +23,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-background overflow-x-hidden relative">
       <AnimatedHeader />
+      <HomeMusic />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20">
         <div className="mb-5 lg:mb-6 max-w-3xl mx-auto">
