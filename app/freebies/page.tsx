@@ -10,7 +10,7 @@ const stats = [
 ];
 
 const featured = [
-  { name: "Epic Games", desc: "2 active freebies", meta: "Ends soon", icon: "/epic.png", isImage: true },
+  { name: "Epic Games", desc: "Current and upcoming offers", meta: "Weekly giveaways", icon: "/epic.png", isImage: true },
   { name: "Medal TV", desc: "Quest reward live", meta: "Claim now", icon: "/medal.png", isImage: true },
   { name: "AMD Rewards", desc: "Promo keys available", meta: "Limited", icon: "/amd.png", isImage: true },
 ];
@@ -63,10 +63,10 @@ export default async function FreebiesPage() {
       icon: "🎁",
       desc: "Community and third-party giveaways.",
       items: [
-        { name: "Zeros Group", desc: "Community drops", icon: "/zeros.png", isImage: true, href: "#" },
-        { name: "FreeRU", desc: "Free key posts", icon: "/freeru.png", isImage: true, href: "#" },
+        { name: "Zeros Group", desc: "Community drops", icon: "/zeros.png", isImage: true, href: null },
+        { name: "FreeRU", desc: "Free key posts", icon: "/freeru.png", isImage: true, href: null },
         { name: "Gleam Campaigns", desc: "Entry-based giveaways", icon: "/gleam-logo.png", isImage: true, href: "/freebies/gleam" },
-        { name: "Discord Giveaways", desc: "Server giveaways", icon: "/discord-logo.png", isImage: true, href: "#" },
+        { name: "Discord Giveaways", desc: "Server giveaways", icon: "/discord-logo.png", isImage: true, href: null },
       ],
     },
     {
@@ -74,10 +74,10 @@ export default async function FreebiesPage() {
       icon: "🕵️",
       desc: "Upcoming, leaked or not-yet-claimable rewards.",
       items: [
-        { name: "Epic Mystery Games", desc: "Vault leaks", icon: "🔮", href: "#" },
-        { name: "AMD Upcoming", desc: "Future rewards", icon: "/amd2.png", isImage: true, href: "#" },
-        { name: "Alienware Upcoming", desc: "Upcoming key drops", icon: "👽", href: "#" },
-        { name: "ROG Upcoming", desc: "Future region rewards", icon: "/rog2.png", isImage: true, href: "#" },
+        { name: "Epic Mystery Games", desc: "Vault leaks", icon: "🔮", href: null },
+        { name: "AMD Upcoming", desc: "Future rewards", icon: "/amd2.png", isImage: true, href: null },
+        { name: "Alienware Upcoming", desc: "Upcoming key drops", icon: "👽", href: null },
+        { name: "ROG Upcoming", desc: "Future region rewards", icon: "/rog2.png", isImage: true, href: null },
       ],
     },
   ];
@@ -178,26 +178,22 @@ export default async function FreebiesPage() {
               </div>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                {section.items.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="group rounded-2xl border border-white/10 bg-black/25 p-4 transition hover:border-lime-400/25 hover:bg-black/35"
-                  >
+                {section.items.map((item) => {
+                  const cardContent = (
                     <div className="flex items-center gap-3">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.06]">
-  {"isImage" in item && item.isImage ? (
-    <Image
-      src={item.icon}
-      alt={item.name}
-      width={28}
-      height={28}
-      className="object-contain"
-    />
-  ) : (
-    <span className="text-xl">{item.icon}</span>
-  )}
-</div>
+                        {"isImage" in item && item.isImage ? (
+                          <Image
+                            src={item.icon}
+                            alt={item.name}
+                            width={28}
+                            height={28}
+                            className="object-contain"
+                          />
+                        ) : (
+                          <span className="text-xl">{item.icon}</span>
+                        )}
+                      </div>
 
                       <div className="min-w-0">
                         <h3 className="truncate text-sm font-semibold group-hover:text-lime-300">
@@ -206,10 +202,30 @@ export default async function FreebiesPage() {
                         <p className="truncate text-xs text-white/40">
                           {item.desc}
                         </p>
+                        {!item.href && (
+                          <span className="text-xs text-white/55">Coming soon</span>
+                        )}
                       </div>
                     </div>
-                  </Link>
-                ))}
+                  );
+
+                  return item.href ? (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className="group rounded-2xl border border-white/10 bg-black/25 p-4 transition hover:border-lime-400/25 hover:bg-black/35"
+                    >
+                      {cardContent}
+                    </Link>
+                  ) : (
+                    <div
+                      key={item.name}
+                      className="rounded-2xl border border-white/10 bg-black/25 p-4"
+                    >
+                      {cardContent}
+                    </div>
+                  );
+                })}
               </div>
             </section>
           ))}
